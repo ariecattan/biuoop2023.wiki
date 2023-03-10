@@ -59,7 +59,7 @@ Your main(String[] args) method will read the input number from the args array a
 and print the results.
 
 # Task 3: Array
-Write a program called PlaceInArray that get array of integers nums sorted in non-decreasing order, and find the starting and ending position of a given target value. If target is not found in the array, return [-1, -1].
+Write a program called PlaceInArray that get array of integers nums sorted in non-decreasing order, and find the starting and ending position of a given target value. If target is not found in the array, use [-1, -1] (for example: 5 start in -1 and end in -1)
 
 
 ```
