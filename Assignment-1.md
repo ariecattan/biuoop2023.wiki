@@ -133,8 +133,8 @@ It's not allowed to import any JAVA class.
 
 Submit through the [Submission System](http://submit.cs.biu.ac.il/).
 
-Please follow the general [Submission Instructions](~/wiki/Submission-Instructions) for the course.
+Please follow the general [Submission Instructions](Submission-Instructions) for the course.
 
-Make sure your code follows the [CodingStyle](~/wiki/CodingStyle).
+Make sure your code follows the [CodingStyle](CodingStyle).
 
 Make sure you have JAVADOC as expected. 
