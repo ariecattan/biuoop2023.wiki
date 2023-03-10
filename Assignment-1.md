@@ -81,7 +81,8 @@ Your main(String[] args) method will read the input number from the args array a
 # Task 4: Triplet
 Write a program called tripletOfZero that gets a list of numbers in the commandline, and prints the triplet [nums[i], nums[j], nums[k]] such that i != j, i != k, and j != k, and nums[i] + nums[j] + nums[k] == 0.
 
-If no such triplet exists, return -1. your output array need to be order by the user input:
+If no such triplet exists, return -1. (for example: the triplet is: -1)
+ your output array need to be order by the user input:
 
 ```
 > java TripletOfZero asc 12 2 -3 -9 8
