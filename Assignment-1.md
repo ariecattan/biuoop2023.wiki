@@ -1,4 +1,4 @@
-As for all assignments, we provide you the [build.xml](https://github.com/HodyahAdler/-BIUoop2022summer/blob/main/ass1/build.xml) for ant.
+As for all assignments, we provide you the [build.xml](https://github.com/ariecattan/biuoop2023/blob/main/ass1/build.xml) for ant.
 
 Java for C programmers
 In this assignment you will write a few simple java programs in a procedural (not Object Oriented) style. The purpose of this assignment is to refresh your memory on the Intro to CS course material, and get you up to speed with the basic java syntax. For each task, you can assume that the argument is correct.
@@ -133,8 +133,8 @@ It's not allowed to import any JAVA class.
 
 Submit through the [Submission System](http://submit.cs.biu.ac.il/).
 
-Please follow the general [Submission Instructions](https://github.com/HodyahAdler/-BIUoop2022summer/wiki/Submission-Instructions) for the course.
+Please follow the general [Submission Instructions](~/wiki/Submission-Instructions) for the course.
 
-Make sure your code follows the [CodingStyle](https://github.com/HodyahAdler/-BIUoop2022summer/wiki/CodingStyle).
+Make sure your code follows the [CodingStyle](~/wiki/CodingStyle).
 
 Make sure you have JAVADOC as expected. 
