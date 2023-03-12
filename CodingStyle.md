@@ -10,7 +10,7 @@ This is because our primary concern for this code is to be short, concise, and t
 
 ### Automatic code style checking with Checkstyle
 
-In order to verify that your code follows the coding style, you can use the `checkstyle` software, with the [configuration](https://github.com/HodyahAdler/-BIUoop2022summer/blob/main/biuoop.xml) we provide.
+In order to verify that your code follows the coding style, you can use the `checkstyle` software, with the [configuration](data/checkstyle/biuoop.xml) we provide.
 You can learn more about the checkstyle project [here](http://checkstyle.sourceforge.net/).
 
 We will run automatic checktyle on all the code you submit. 
@@ -31,8 +31,8 @@ the checkstyle test with NO errors.
 ### Using Checkstyle
 
 Download the files:
-* [checkstyle-8.44-all.jar](https://github.com/HodyahAdler/-BIUoop2022summer/blob/main/checkstyle-8.44-all.jar) 
-* [biuoop.xml](https://github.com/HodyahAdler/-BIUoop2022summer/blob/main/biuoop.xml)
+* [checkstyle-8.44-all.jar](data/checkstyle/checkstyle-8.44-all.jar) 
+* [biuoop.xml](data/checkstyle/biuoop.xml)
 
 The first file is the checkstyle software, the second is the configuration file we provide, specifying the coding convention we require.
 You can have a look at the content of `biuoop.xml` if you are interested.
@@ -53,7 +53,7 @@ The `...` at the end indicate that you can add any number of java files. You can
 This small exercise will help you make sure you get checkstyle to work:
 
 * Download `checkstyle-8.44-all.jar` and `biuoop.xml` from above.
-* Download the following code file [FailingCheckstyleCode.java](https://github.com/HodyahAdler/-BIUoop2022summer/blob/main/FailingCheckstyleCode.java)
+* Download the following code file [FailingCheckstyleCode.java](data/checkstyle/FailingCheckstyleCode.java)
 
 Run the following command
 ```bash
@@ -64,8 +64,12 @@ You should see many checkstyle errors.
 
 Fix the code so that checkstyle does not produce any more errors.
 
-### Checkstyle in IntelliJ
-There is a [plugin](https://plugins.jetbrains.com/plugin/1065-checkstyle-idea) for integrating checkstyle in IntelliJ.
+### Checkstyle in IntelliJ 
+
+**From Assignment 2, you'll find it useful to write your code in an IDE such as IntelliJ, Eclipse, VSCode, or any other IDE that you like. In some IDEs, you can install a plugin for integrating checkstyle though it's not mandatory. The following section explains how install it in IntelliJ.**
+
+Below the following steps to install a [plugin](https://plugins.jetbrains.com/plugin/1065-checkstyle-idea) for integrating checkstyle in IntelliJ.
+
 1. Go to Settings (Ctrl + Alt + S) -> Plugins -> search for "checkstyle", install "CheckStyle-IDEA" and reload IntelliJ.
 2. Go to Settings -> Editor -> Inspections -> make sure you activate the Checkstyle inspection
 3. To configure the checkstyle with our configuration file (biuoop.xml): Settings -> Other Settings -> Checkstyle. There:
