@@ -12,8 +12,7 @@ Install the Java Development Kit (JDK).
 This year, we will use the most recent Java version, which is Java 19.
 Download the installation file from [here](https://www.oracle.com/java/technologies/downloads/) and run it.
 
-We have prepared a detailed [technical guide](https://docs.google.com/document/d/1L5ryhn8VO73n19YRb6iNMXXYl0vDo0m84YIN3_Rd3Ao/edit?usp=sharing) 
-(from previous years) with general things you should probably know, especially when working from Windows. Have a look.
+We have prepared a detailed [technical guide](https://docs.google.com/document/d/1L5ryhn8VO73n19YRb6iNMXXYl0vDo0m84YIN3_Rd3Ao/edit?usp=sharing) with general things you should probably know, especially when working from Windows. Have a look.
 In addition, Ayal Klein (TA of the course in 2020) prepared very useful [videos](https://www.youtube.com/watch?v=Sr8iEftSWfI&list=PLtQ-fYSVAsxrvXVIKUtriFwz53Pn1N1m-&index=1)
  in hebrew, explaining how to install JDK 13 (we will use JDK 19) and some other stuff. 
 
