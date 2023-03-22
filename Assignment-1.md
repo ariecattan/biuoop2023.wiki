@@ -27,8 +27,8 @@ iterative: 36
 
 Your main(String[] args) method will read the input numbers from the args array and convert it from a string to an integer. It will then call the two methods:
 ```
-public static long powRecursive(long n);
-public static long powlIter(long n);
+public static long powRecursive(long n, long x);
+public static long powlIter(long n, long x);
 ```
 
 and print the results.
@@ -80,7 +80,7 @@ or with ant:
 
 Your main(String[] args) method will read the input number from the args array and convert it from a string to an integer. It will then call the methods:
 
-`public static int placeInArray(int n);`
+`public static int placeInArray(int n, int[] array);`
 
 # Task 4: Triplet
 Write a program called tripletOfZero that gets a list of numbers in the commandline, and prints the triplet [nums[i], nums[j], nums[k]] such that i != j, i != k, and j != k, and nums[i] + nums[j] + nums[k] == 0.
