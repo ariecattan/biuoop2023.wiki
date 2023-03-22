@@ -28,7 +28,7 @@ iterative: 36
 Your main(String[] args) method will read the input numbers from the args array and convert it from a string to an integer. It will then call the two methods:
 ```
 public static long powRecursive(long n, long x);
-public static long powlIter(long n, long x);
+public static long powIter(long n, long x);
 ```
 
 and print the results.
