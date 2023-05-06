@@ -15,20 +15,21 @@ we will deal with block removal in future assignments.
 
 A new Object-oriented construct we will use are Interfaces.
 
-In this assignment, you will create many classes/methods and the project is starting to grow. 
+In this assignment, you will create many classes/methods and the project is starting to grow.
 It's a good time to apply what we learnt in class about testing your code, the earlier the better.
 
 We supply this [build.xml](code/ass3/build.xml) for the assignment.
 
 ## Interfaces
 
-Very briefly, an interface is a contract between a class and a user. 
+Very briefly, an interface is a contract between a class and a user.
 
 When we say: "The interface Y has methods A,B,C" it means that the name Y defines a list of methods and their signatures (parameter types and return types).
 
 When we say: "class X implements interface Y" it means that the class must have the methods defined by interface Y (in our case, the methods A,B,C). The class must also declare that it is implementing the interface.
 
 For example:
+
 ```java
 public interface Y {
    void A();
@@ -42,7 +43,7 @@ public class X implements Y {
     public X() {
         // ....
     }
-    // methods 
+    // methods
     // ...
     void A() {
         // ...
@@ -57,7 +58,7 @@ public class X implements Y {
 }
 ```
 
-So, when we say "class X should implement interface Y", you can think of it as saying: "here is list of methods that class X must have". 
+So, when we say "class X should implement interface Y", you can think of it as saying: "here is list of methods that class X must have".
 
 ## biuoop
 
@@ -73,7 +74,7 @@ we will need a simple **collision-detection** algorithm.
 ### A Rectangle Class
 
 The first step would be to create a `Rectangle` class, in addition to the `Point` and `Line` classes
-you already have.  Our Rectangles will all be aligned with the axes.
+you already have. Our Rectangles will all be aligned with the axes.
 
 The `Rectangle` class should have **at least** the following methods (you can add more, of course):
 
@@ -95,8 +96,8 @@ public class Rectangle {
    public Point getUpperLeft();
 }
 ```
-In the `intersectionPoints` method you need to return a List.  
- 
+
+In the `intersectionPoints` method you need to return a List.
 
 In addition, add the following method to `Line`:
 
@@ -129,13 +130,13 @@ The Collidable interface is the following:
 ```java
 
 public interface Collidable {
-   // Return the "collision shape" of the object. 
+   // Return the "collision shape" of the object.
    Rectangle getCollisionRectangle();
 
    // Notify the object that we collided with it at collisionPoint with
    // a given velocity.
    // The return is the new velocity expected after the hit (based on
-   // the force the object inflicted on us). 
+   // the force the object inflicted on us).
    Velocity hit(Point collisionPoint, Velocity currentVelocity);
 }
 ```
@@ -147,20 +148,19 @@ For now, it is enough to implement only these methods, we will add more methods 
 
 Reminder, in the previous assignment, when the ball hits the screen border, its velocity was updated
 according to the border type. A collision to the right/left border should change the horizontal
-direction and a collision to the top/bottom border should change the vertical direction of the 
-velocity. 
+direction and a collision to the top/bottom border should change the vertical direction of the
+velocity.
 
 Now we have introduced the `Block` class, we don't have collision with the screen border anymore,
-rather to an instance of the `Block` class, that can be either a block in the middle of the game, 
-or a block in the edge of the screen. However, the rule for changing the velocity remains the same, 
+rather to an instance of the `Block` class, that can be either a block in the middle of the game,
+or a block in the edge of the screen. However, the rule for changing the velocity remains the same,
 that is, if the ball hits a vertical edge of the block, the horizontal direction should change, and
-if the ball hits an horizontal edge of the block, the vertical direction should change. 
-
+if the ball hits an horizontal edge of the block, the vertical direction should change.
 
 ### GameEnvironment
 
 During the game, there are going to be many objects a Ball can collide with. The `GameEnvironment`
-class will be a collection of such things.  The ball will know the game environment, and will
+class will be a collection of such things. The ball will know the game environment, and will
 use it to check for collisions and direct its movement.
 
 The GameEnvironment class should include the at least the following methods:
@@ -181,6 +181,7 @@ public class GameEnvironment {
 ```
 
 The `CollisionInfo` class should hold the following information:
+
 ```java
 public class CollisionInfo {
    // the point at which the collision occurs.
@@ -191,7 +192,6 @@ public class CollisionInfo {
 }
 ```
 
-
 Finally, the Ball object should change such that its movement will be guided by
 the obstacles in the game environment:
 
@@ -199,9 +199,10 @@ the obstacles in the game environment:
 2. The `moveOneStep()` method should change to support arbitrary collisions.
 
 Here is the movement algorithm the ball should follow (we assume that a ball hits a surface if its center hits a surface, and we assume the ball will be small enough for this to look good):
+
 ```
 1) compute the ball trajectory (the trajectory is "how the ball will move
- without any obstacles" -- its a line starting at current location, and 
+ without any obstacles" -- its a line starting at current location, and
 ending where the velocity will take the ball if no collisions will occur).
 
 2) Check (using the game environment) if moving on this trajectory will hit anything.
@@ -211,8 +212,8 @@ ending where the velocity will take the ball if no collisions will occur).
 2.2) Otherwise (there is a hit):
 2.2.2) move the ball to "almost" the hit point, but just slightly before it.
 2.2.3) notify the hit object (using its hit() method) that a collision occurred.
-2.2.4) update the velocity to the new velocity returned by the hit() method. 
-``` 
+2.2.4) update the velocity to the new velocity returned by the hit() method.
+```
 
 ### Does it work?
 
@@ -221,21 +222,23 @@ mechanism and ball movement works! (of course, it would have been a good idea
 to perform some extra tests along the way as well...).
 
 We suggest that before proceeding, you create a simple main that does the following:
-* Create a `GUI`, a `Ball` and a few `Block`s.
-* Add the blocks to a GameEnvironment (make sure the Ball knows about this environment)
-* Create an animation loop that:
- * draws the ball and the blocks to the screen (you may want to add a drawOn(DrawSurface d) method to Block, similar to the one you have for ball.
- * move the ball
 
-You may want to have some very wide or tall blocks at the borders of your screen so that the ball does not fall off the borders. Make sure things behave as expected -- the ball should bounce to the correct direction whenever it hits any of the blocks.  The movement should look relatively smooth.
+- Create a `GUI`, a `Ball` and a few `Block`s.
+- Add the blocks to a GameEnvironment (make sure the Ball knows about this environment)
+- Create an animation loop that:
+- draws the ball and the blocks to the screen (you may want to add a drawOn(DrawSurface d) method to Block, similar to the one you have for ball.
+- move the ball
+
+You may want to have some very wide or tall blocks at the borders of your screen so that the ball does not fall off the borders. Make sure things behave as expected -- the ball should bounce to the correct direction whenever it hits any of the blocks. The movement should look relatively smooth.
 
 One thing to be particularly aware of is what happens when a ball hits a block: if it hits is from below or above, it should change the vertical direction. If it is hit from the sides, it should change its horizontal direction. Make sure this is indeed what happens!
 
 ## Part 2 -- the Sprite interface
 
-In computer graphics and games, a [Sprite](http://en.wikipedia.org/wiki/Sprite_(computer_graphics)) is a game object that can be drawn to the screen (and which is not just a background image).  
+In computer graphics and games, a [Sprite](<http://en.wikipedia.org/wiki/Sprite_(computer_graphics)>) is a game object that can be drawn to the screen (and which is not just a background image).  
 Sprites can be drawn on the screen, and can be notified that time has passed (so that they know to change their position / shape / appearance / etc).
 In our design, all of the game objects (Ball, Block, Paddle, ...) are `Sprite`s -- they will implement the `Sprite` interface:
+
 ```java
 public interface Sprite {
    // draw the sprite to the screen
@@ -245,10 +248,10 @@ public interface Sprite {
 }
 ```
 
-Notice that `Ball` and `Block` already implement a part of the interface -- they both have a `drawOn` method. In order to make it official, you need to add the "implements" part to the class definition, and implement also the `timePassed` method.  What should `timePassed` do? For the ball, it should move one step.
-For the block, currently we do nothing.  If we wanted to have animated blocks (for example, blocks that change their color over time, or have a different graphics effect) we could use the timePassed method to implement this behavior.
+Notice that `Ball` and `Block` already implement a part of the interface -- they both have a `drawOn` method. In order to make it official, you need to add the "implements" part to the class definition, and implement also the `timePassed` method. What should `timePassed` do? For the ball, it should move one step.
+For the block, currently we do nothing. If we wanted to have animated blocks (for example, blocks that change their color over time, or have a different graphics effect) we could use the timePassed method to implement this behavior.
 
-What do we gain by introducing the `Sprite` interface? We can now simplify the animation loop, and decouple it from the specific game objects -- the animation loop should not care that we have a ball and some blocks and a paddle and deal with each of them individually.  As far as the animation loop is concerned, there is only a collection of sprites.  It will then first draw all of the sprites, then notify all of them that time has passed.  We can then dynamically add different sprites (say we want to suddenly have two balls instead of one, or introduce a new type of a block, or maybe a flying monster) without touching the logic of the animation loop -- as far as it concerned, nothing has changed: there's just a collection of sprites.
+What do we gain by introducing the `Sprite` interface? We can now simplify the animation loop, and decouple it from the specific game objects -- the animation loop should not care that we have a ball and some blocks and a paddle and deal with each of them individually. As far as the animation loop is concerned, there is only a collection of sprites. It will then first draw all of the sprites, then notify all of them that time has passed. We can then dynamically add different sprites (say we want to suddenly have two balls instead of one, or introduce a new type of a block, or maybe a flying monster) without touching the logic of the animation loop -- as far as it concerned, nothing has changed: there's just a collection of sprites.
 
 ### The new animation loop
 
@@ -258,7 +261,7 @@ Similarly, a `SpriteCollection` will hold a collection of sprites.
 ```java
 public class SpriteCollection {
    public void addSprite(Sprite s);
- 
+
    // call timePassed() on all sprites.
    public void notifyAllTimePassed();
 
@@ -267,7 +270,7 @@ public class SpriteCollection {
 }
 ```
 
-Please notice: the SpriteCollection class supports the addition of new sprites. 
+Please notice: the SpriteCollection class supports the addition of new sprites.
 Does it make sense then to store the sprites in a simple array? What else can you use?
 
 Ok, so we have a collection of sprites. Where will it live?
@@ -283,11 +286,11 @@ public class Game {
 
    public void addCollidable(Collidable c);
    public void addSprite(Sprite s);
-   
-   // Initialize a new game: create the Blocks and Ball (and Paddle) 
+
+   // Initialize a new game: create the Blocks and Ball (and Paddle)
    // and add them to the game.
    public void initialize();
-   
+
    // Run the game -- start the animation loop.
    public void run();
 }
@@ -295,14 +298,15 @@ public class Game {
 
 The `initialize()` method is in charge of setting up the game -- creating
 the GUI, adding the blocks in a nice pattern, adding the ball (associating
-the ball with the GameEnvironment) and adding 
+the ball with the GameEnvironment) and adding
 any other game objects (such as the paddle).
-In this assignment, the size of the GUI is 800 (width) * 600 (height).
+In this assignment, the size of the GUI is 800 (width) \* 600 (height).
 The `run()` method is the animation loop, that will go over all the sprites, and
 call drawOn and timePassed on each of them.
 
 The `run()` method will be the similar to the game loop from before, but will
 use the sprites collection:
+
 ```java
 public void run() {
    //...
@@ -315,7 +319,7 @@ public void run() {
       this.sprites.drawAllOn(d);
       gui.show(d);
       this.sprites.notifyAllTimePassed();
-      
+
       // timing
       long usedTime = System.currentTimeMillis() - startTime;
       long milliSecondLeftToSleep = millisecondsPerFrame - usedTime;
@@ -326,13 +330,13 @@ public void run() {
 }
 ```
 
-First, above the loop we set the `framePerSeconds` number to 60 (we want a smooth animations that displays 60 different frames in a second, if possible).  This means that each frame in the animation can last `1000 / framesPerSecond` milliseconds (we keep this in `millisecondsPerFrame`).
+First, above the loop we set the `framePerSeconds` number to 60 (we want a smooth animations that displays 60 different frames in a second, if possible). This means that each frame in the animation can last `1000 / framesPerSecond` milliseconds (we keep this in `millisecondsPerFrame`).
 
 Another change from the previous loop are the lines marked as `// timing`. Because we are now doing more work in the loop body, the time it takes to perform the work may be non-negligible. We therefor subtract the time it takes to do the work from the sleep time of `millisecondsPerFrame` milliseconds.
 
 Now let's discuss `initialize`.
 Note that a Ball is just a sprite, but a Block is both
-a sprite and a collidable.  So when we add a Ball we need to call only
+a sprite and a collidable. So when we add a Ball we need to call only
 `addSprite()` but when we add a Block we need to call both `addSprite` and `addCollidable`.
 What if we forget one of them? Or if we try to add ball as a collidable?
 This is error-prone. What can we do? One way around this
@@ -342,6 +346,7 @@ This method will be in charge of adding the ball and the block to the game,
 calling the appropriate game methods.
 
 So, the body of `initialize()` will look something like this (not only):
+
 ```java
 public class Game {
    public void initialize() {
@@ -354,7 +359,7 @@ public class Game {
    }
 }
 ```
-  
+
 ### Make it work
 
 Create a program with main that does the following, and make sure that it works (that is, creates a ball and blocks, and the ball is bouncing around the screen hitting blocks and changing directions).
@@ -377,7 +382,7 @@ public class Paddle implements Sprite, Collidable {
 
    public void moveLeft();
    public void moveRight();
-   
+
    // Sprite
    public void timePassed();
    public void drawOn(DrawSurface d);
@@ -394,8 +399,10 @@ public class Paddle implements Sprite, Collidable {
 How does the Paddle move? its `timePassed` method should check if the "left" or "right" keys are pressed, and if so move it accordingly.
 
 ### Reading key presses
+
 In order to read the key presses, you can use the `KeyboardSensor` interface from the biuoop class.
 A `KeyboardSensor` is created from a gui object:
+
 ```java
 //...
 biuoop.GUI gui = new biuoop.GUI(...);
@@ -404,6 +411,7 @@ biuoop.KeyboardSensor keyboard = gui.getKeyboardSensor();
 ```
 
 Once created, you can ask it if a key is currently pressed:
+
 ```java
 if (keyboard.isPressed("a")) {
   System.out.println("the 'a' key is pressed");
@@ -412,6 +420,7 @@ if (keyboard.isPressed("a")) {
 
 In order to check for "special" keys such as the arrows or the return key, use the special
 constants defined in KeyboardSensor, for example:
+
 ```java
 if (keyboard.isPressed(KeyboardSensor.LEFT_KEY)) {
   System.out.println("the 'left arrow' key is pressed");
@@ -429,31 +438,28 @@ The paddle should hold a KeyboardSensor object, which should be passed to it upo
 
 Update the Game object to include also a user-controlled paddle, and make sure the ball bounces when it hits the paddle.
 
-
-
-
 ## Part 4 -- putting it all together
 
 Create a class file called `Ass3Game` with a main method that does the following:
 
-* Create a game object, initializes and runs it. Reminder, the screen needs to be 800 * 600.
-* The game should include a paddle (which is controlled by the left and right arrows), **two** balls, and blocks.
-* The blocks should be arranged in a pattern following the image below. 
+- Create a game object, initializes and runs it. Reminder, the screen needs to be 800 \* 600.
+- The game should include a paddle (which is controlled by the left and right arrows), **two** balls, and blocks.
+- The blocks should be arranged in a pattern following the image below.
   The exact sizes and colors are not important, but choose reasonable sizes and make each row a different color.
-  Also, ignore the numbers and `X` in the blocks. 
-* You should have tall or wide blocks at the borders of the screen so that the ball never travels outside of the screen.
+  Also, ignore the numbers and `X` in the blocks.
+- You should have tall or wide blocks at the borders of the screen so that the ball never travels outside of the screen.
 
 ![ass3game](images/arkanoid-ass3.png)
 
 ## Part 5 -- : Code Organization Into Packages
 
-By this point, your project probably has a non-trivial number of classes and you should want to organize them into **packages**.  Java packages provide a mechanism of grouping related pieces of code together, and separating less-related ones. 
+By this point, your project probably has a non-trivial number of classes and you should want to organize them into **packages**. Java packages provide a mechanism of grouping related pieces of code together, and separating less-related ones.
 For example, in your project you could have separate packages for classes that are related to the geometry primitives (Point, Circle, Rectangle), the collision detection part, the different sprites, and so on.
 
 You can learn more about the Java packaging mechanism [here](http://docs.oracle.com/javase/tutorial/java/package/index.html).
 You should also take a look at [our guide for organizing your code with packages](Organizing-your-code-with-packages.md) for understanding what should be the full structure of your project.
 
-When using packages the use of `*.java` in the compilation command is no longer enough. To avoid listing all the java files manually, the compiler provides a way to get the list of files it needs to compile from a file. 
+When using packages the use of `*.java` in the compilation command is no longer enough. To avoid listing all the java files manually, the compiler provides a way to get the list of files it needs to compile from a file.
 Combining this together with a handy **linux `find` command**, creates a way of compiling all files, ignoring the internal structure of our source folder. Here is an example of how the combination of these commands will look:
 
 ```sh
@@ -475,15 +481,13 @@ Likewise, the command `ant check` will run the checkstyle on all the JAVA files 
 Your submission should include all the classes and interfaces described above. Since this assigment is based
 on the previous one, you also need to submit the classes like `Point`, `Line`, etc you developed in `Ass2`.
 On the other hand, don't submit classes unrelated to this assignment such as `MultipleBouncingBallsAnimation`.
-**Important: from this assignment, you won't be required to submit the `build.xml` file!** 
+**Important: from this assignment, you won't be required to submit the `build.xml` file!**
 
 ## Several End Notes
 
-* All the interfaces, classes, methods need to be implemented without changing the name or the signature of the method.
-* You are allowed to add fields, methods, classes, interfaces to your project.
-* You are allowed to use all the packages of the standard Java library except the `java.awt.geom.Line2D` class.
-* You are not allowed to use the function `instanceof`.
-
-
+- All the interfaces, classes, methods need to be implemented without changing the name or the signature of the method.
+- You are allowed to add fields, methods, classes, interfaces to your project.
+- You are allowed to use all the packages of the standard Java library except the `java.awt.geom.Line2D` class.
+- You are not allowed to use the function `instanceof`.
 
 Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
