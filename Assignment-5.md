@@ -18,31 +18,6 @@ We will be adding the following capabilities:
 
 In terms of object-oriented techniques, the main new technique we will be using is the `Listener` pattern (also called `Observer`).  You can also use inheritance if you find use for it.
 
-## Part 0: Code Organization Into Packages
-
-By this point, your project probably has a non-trivial number of classes.  You may want to organize them into **packages**.  Java packages provide a mechanism of grouping related pieces of code together, and separating less-related ones. 
-For example, in your project you could have separate packages for classes that are related to the geometry primitives (Point, Circle, Rectangle), the collision detection part, the different sprites, and so on.
-
-You can learn more about the Java packaging mechanism [here](http://docs.oracle.com/javase/tutorial/java/package/index.html).
-You should also take a look at [our guide for organizing your code with packages](Organizing-your-code-with-packages.md) for understanding what should be the full structure of your project.
-
-Note that you are not required to use packages, but are strongly encouraged to. Packages are an important tool in organizing your code, and its a good idea to understand them and practice their use.
-
-When using packages the use of `*.java` in the compilation command is no longer enough. To avoid listing all the java files manually, the compiler provides a way to get the list of files it needs to compile from a file. 
-Combining this together with a handy **linux `find` command**, creates a way of compiling all files, ignoring the internal structure of our source folder. Here is an example of how the combination of these commands will look:
-
-```sh
-# write into sources.txt, the path to all java files inside src folder and any sub folder it may contain
-find src -name "*.java" > sources.txt
-# compile all files that are listed in sources.txt file
-javac @sources.txt
-```
-
-This solution is suitable for linux.
-But even if you're developing on Windows, don't be worry;
-the `build.xml` we provide you for this assignment will know how to handle compilation and execution even if you use packages and 
-the command `ant compile` will compile the entire project.
-
 ## Part 1 -- Removing Blocks
 
 An essnetial part of the game is to remove blocks that are hit by the ball.
