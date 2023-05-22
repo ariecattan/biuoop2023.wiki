@@ -1,5 +1,5 @@
 
-Due date: 22.5.2022 23:59
+Due date: 22.5.2023 23:59
 
 # Block Removal, Lives and Scores
 
@@ -271,13 +271,11 @@ The `run` target will run the main in the `Ass5Game` class (this class correspon
 
 You need to submit a file called `ass5.zip` containing:
 * a src folder (the classes, packages and interfaces described above).
-* the build.xml file.
 
 To remind you, the structure of the zip file should be:
 
 * ass5.zip
     * ass5
-        * build.xml
         * src
             * Ass5Game.java
             * ... 
