@@ -1,5 +1,5 @@
 
-Due date: June 5, 2023, 23:59
+Due date: June 1, 2023, 23:59
 
 # Block Removal, Lives and Scores
 
