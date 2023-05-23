@@ -1,5 +1,5 @@
 
-Due date: 22.5.2023 23:59
+Due date: June 5, 2023, 23:59
 
 # Block Removal, Lives and Scores
 
@@ -275,10 +275,9 @@ You need to submit a file called `ass5.zip` containing:
 To remind you, the structure of the zip file should be:
 
 * ass5.zip
-    * ass5
-        * src
-            * Ass5Game.java
-            * ... 
+    * src
+        * Ass5Game.java
+        * ... 
 
 
 Once you are in the ass5 folder,the compilation command is
