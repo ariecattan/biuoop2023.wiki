@@ -289,12 +289,6 @@ and to run:
 ant run
 ```
 
-In this assignment we do not have the `ant check` command in `build.xml`.
-This is because checkstyle needs to know where your source files are. 
-In this assignment we assume you work with packages, so each of the students can have different paths to classes.
-We will, however, have a script that run checkstyle on all your source files, so as always, 
-you must verify you comply to the checkstyle demands.
-
 
 ## Clarifications
 These clarifications are for this exercise and all future exercises in Java:
