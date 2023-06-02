@@ -1,4 +1,4 @@
-Due Date: 2.6.2022 23:59
+Due Date: 14.6.2022 23:59
 
 # New Screens and Multiple Levels
 
@@ -279,7 +279,7 @@ public interface LevelInformation {
 
 ### The Three Levels
 
-Create 4 classes implementing the LevelInformation interface. The classes should correspond
+Create 3 classes implementing the LevelInformation interface. The classes should correspond
 to the following layouts (notice also the level names displayed at the top):
 
 ![Level 1](ass5/level1.png)
