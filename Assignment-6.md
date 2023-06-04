@@ -192,7 +192,7 @@ Make sure your game works and supports pausing and resuming.
 
 ### _Bonus Feature_: 3... 2... 1... (GO)
 
-This section is not mandatory. If you choose to implement it, and implement it correctly, you will gain **12 points bonus**.
+This section is not mandatory. If you choose to implement it, and implement it correctly, you will gain **14 points bonus**.
 
 At the beginning of a level (you currently have only one, but soon you will implement more),
 we would like to have a few seconds of wait before the game starts. The feature we will add now is an on-screen countdown from 3 to 1, which will show up at the beginning of each turn.
@@ -430,10 +430,10 @@ java Ass6Game 3
 Will run a game with level 3.
 
 ```
-java Ass6Game 1 3 2 1 9 1 bla 3 4 3
+java Ass6Game 1 3 2 1 9 1 bla 3 3
 ```
 
-will run a game with the levels 1, 3, 2, 1, 1, 3, 4, 3.
+will run a game with the levels 1, 3, 2, 1, 1, 3, 3.
 
 Your game should behave similarly to the following example: [ass6example.jar](ass6/ass6example.jar).
 In order to run the example, download it to your computer, and then type (at the console) `java -jar ass6example.jar`.
@@ -466,7 +466,7 @@ ant run
 We also remind you that passing arguments to the `java` run command can be done like this:
 
 ```bash
-ant -Dargs="1 3 2 1 9 1 bla 3 4 3" run
+ant -Dargs="1 3 2 1 9 1 bla 3 3" run
 ```
 
 Like in the previous assignment, it is OK to have the `hashCode` checkstyle error.
