@@ -345,7 +345,7 @@ public class GameFlow {
 ```
 
 Complete the code in the GameFlow class, and create a class with a `main` method that will
-create a GameFlow and run it with the list of four LevelInformation created above.
+create a GameFlow and run it with the list of three LevelInformation created above.
 
 ### Loose-ends
 
@@ -414,10 +414,10 @@ Fix `KeypressStoppableAnimation` to remove the bug described above.
 Put all the pieces together and create a fully-functioning game!
 Your GUI window should stay as stated in previous assignments (`800 width x 600 height`).
 
-Create a class called `Ass6Game` with a main method that starts a game with four levels,
+Create a class called `Ass6Game` with a main method that starts a game with three levels,
 that supports all of the features described above.
 
-When run without arguments, you should start a game with four levels that run one after the other.
+When run without arguments, you should start a game with three levels that run one after the other.
 When run with additional arguments, the arguments should be treated as a list of level numbers to run, in the specified order.
 Discard (ignore) any argument which is not a number, or not in your levels range.
 
