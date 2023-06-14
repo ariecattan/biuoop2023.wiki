@@ -1,4 +1,4 @@
-Due date: 29.6.2023 23:59 
+Due date: 22.6.2023 23:59 
 
 # Hearst Patterns
 
